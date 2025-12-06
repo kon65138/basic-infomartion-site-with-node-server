@@ -1,37 +1,56 @@
-const http = require('node:http');
-const fs = require('fs');
-const EventEmitter = require('node:events');
+const express = require('express');
+const app = express();
 
+app.get('/', (req, res) =>
+  res.sendFile(
+    '/home/bamboo-shoot/repos/basic-infomartion-site-with-node-server/index.html',
+    (error) => {
+      if (error) {
+        throw error;
+      }
+    },
+  ),
+);
 
-const server = http.createServer((req, res) => {
-    let filePath = '';
+app.get('/contact-me', (req, res) =>
+  res.sendFile(
+    '/home/bamboo-shoot/repos/basic-infomartion-site-with-node-server/contact-me.html',
+    (error) => {
+      if (error) {
+        throw error;
+      }
+    },
+  ),
+);
 
-    switch (req.url) {
-        case '/':
-            filePath = 'index.html';
-            break;
-        case '/contact-me':
-            filePath = 'contact-me.html';
-            break;
-        case '/about':
-            filePath = 'about.html';
-            break;
-        default:
-            filePath = '404.html'
-    }
+app.get('/about', (req, res) =>
+  res.sendFile(
+    '/home/bamboo-shoot/repos/basic-infomartion-site-with-node-server/about.html',
+    (error) => {
+      if (error) {
+        throw error;
+      }
+    },
+  ),
+);
 
-    fs.readFile(filePath, (err, data) => {
-        if (err) {
-            res.end("server error")
-            return
+app.use((req, res) => {
+  res
+    .status(404)
+    .sendFile(
+      '/home/bamboo-shoot/repos/basic-infomartion-site-with-node-server/404.html',
+      (error) => {
+        if (error) {
+          throw error;
         }
-        res.writeHead(200, {'content-type': 'text/html'});
-        res.end(data);
-    })
+      },
+    );
+});
 
-
-    
-
-})
-
-server.listen(8080, () => {console.log("server running at http://localhost:8080/")});
+const PORT = 8080;
+app.listen(PORT, (error) => {
+  if (error) {
+    throw error;
+  }
+  console.log('server running at http://localhost:8080/');
+});
